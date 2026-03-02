@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card shadow p-4">
+    <h4 class="mb-4">📝 Nueva Orden</h4>
+
+    <form method="post" id="ordenForm">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label class="form-label">Cliente</label>
+            {{ form.cliente }}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Equipo</label>
+            {{ form.equipo }}
+            {% if cliente_sin_equipos %}
+            <div class="alert alert-warning mt-2">
+                ⚠️ Este cliente no tiene equipos registrados.
+                <a href="{% url 'equipos:crear_equipo' %}" class="btn btn-sm btn-primary ms-2">
+                    ➕ Crear Equipo
+                </a>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Descripción de falla</label>
+            {{ form.descripcion_falla }}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Costo total</label>
+            {{ form.costo_total }}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Técnico</label>
+            {{ form.tecnico }}
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Guardar Orden
+        </button>
+    </form>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const clienteSelect = document.getElementById("id_cliente");
+
+    if (clienteSelect) {
+        clienteSelect.addEventListener("change", function () {
+            document.getElementById("ordenForm").submit();
+        });
+    }
+});
+</script>
+
+{% endblock %}

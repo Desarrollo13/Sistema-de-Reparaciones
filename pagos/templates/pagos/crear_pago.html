@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card shadow p-4">
+
+    <h4 class="mb-4">
+        💳 Registrar Pago - Orden #{{ orden.id }}
+    </h4>
+
+    <!-- Información de la orden -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <p><strong>Cliente:</strong> {{ orden.equipo.cliente }}</p>
+            <p><strong>Equipo:</strong> {{ orden.equipo }}</p>
+        </div>
+        <div class="col-md-6">
+            <p><strong>Costo Total:</strong> ${{ orden.costo_total }}</p>
+            <p><strong>Total Pagado:</strong> ${{ orden.total_pagado }}</p>
+            <p>
+                <strong>Saldo Pendiente:</strong> 
+                <span class="text-danger fw-bold">
+                    ${{ orden.saldo_pendiente }}
+                </span>
+            </p>
+        </div>
+    </div>
+
+    <hr>
+
+    <!-- Formulario -->
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label class="form-label">Monto</label>
+            {{ form.monto }}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Método de Pago</label>
+            {{ form.metodo }}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Referencia (opcional)</label>
+            {{ form.referencia }}
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Guardar Pago
+        </button>
+
+        <a href="{% url 'ordenes:detalle_orden' orden.id %}" 
+           class="btn btn-secondary">
+            Cancelar
+        </a>
+    </form>
+
+</div>
+{% endblock %}

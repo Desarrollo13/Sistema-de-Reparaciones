@@ -1,0 +1,127 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Reparaciones</title>
+
+    <link rel="stylesheet" href="{% static 'bootstrap/css/bootstrap.min.css' %}">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        }
+
+        .login-card {
+            border-radius: 18px;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .system-title {
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .version {
+            font-size: 0.75rem;
+            color: #6c757d;
+        }
+
+        .form-control:focus {
+            box-shadow: 0 0 0 0.2rem rgba(44, 83, 100, 0.25);
+        }
+
+        .footer-text {
+            font-size: 0.75rem;
+            color: #adb5bd;
+            text-align: center;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body class="d-flex align-items-center justify-content-center vh-100">
+
+<div>
+
+    <!-- Nombre del sistema -->
+    <div class="text-center text-white mb-4">
+        <h2 class="system-title">Sistema de Reparaciones</h2>
+        <small>Gestión interna de órdenes y clientes</small>
+    </div>
+
+    <!-- Card -->
+    <div class="card shadow-lg p-4 login-card" style="width: 400px;">
+
+        <h5 class="text-center text-primary mb-3">🔐 Acceso al sistema</h5>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Usuario</label>
+                <input type="text"
+                       name="username"
+                       class="form-control"
+                       placeholder="Ingrese su usuario"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Contraseña</label>
+
+                <div class="input-group">
+                    <input type="password"
+                           name="password"
+                           id="password"
+                           class="form-control"
+                           placeholder="Ingrese su contraseña"
+                           required>
+
+                    <button class="btn btn-outline-secondary"
+                            type="button"
+                            onclick="togglePassword()">
+                        👁
+                    </button>
+                </div>
+            </div>
+
+            {% if form.errors %}
+                <div class="alert alert-danger py-2 text-center">
+                    Usuario o contraseña incorrectos
+                </div>
+            {% endif %}
+
+            <button type="submit" class="btn btn-primary w-100 fw-bold">
+                Ingresar
+            </button>
+        </form>
+
+        <div class="version text-center mt-3">
+            Versión 1.0
+        </div>
+
+    </div>
+
+    <div class="footer-text">
+        © 2026 Sistema Interno - Uso exclusivo del personal
+    </div>
+
+</div>
+
+<script src="{% static 'bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+
+<script>
+    function togglePassword() {
+        const input = document.getElementById("password");
+        input.type = input.type === "password" ? "text" : "password";
+    }
+</script>
+
+</body>
+</html>

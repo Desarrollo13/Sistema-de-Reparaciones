@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Notificaciones{% endblock %}
+
+{% block content %}
+<h3 class="mb-4">🔔 Notificaciones</h3>
+
+{% if notificaciones %}
+    <ul class="list-group">
+        {% for n in notificaciones %}
+            <li class="list-group-item d-flex justify-content-between
+                       {% if not n.leida %}list-group-item-warning{% endif %}">
+                <div>
+                    <strong>{{ n.titulo }}</strong><br>
+                    {{ n.mensaje }}<br>
+                    <small class="text-muted">
+                        {{ n.creada_en|date:"d/m/Y H:i" }}
+                    </small>
+                </div>
+
+                {% if not n.leida %}
+                    <a href="{% url 'notificacion_leida' n.id %}"
+                       class="btn btn-sm btn-outline-success">
+                        Marcar leída
+                    </a>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <div class="alert alert-secondary">
+        No tenés notificaciones 👍
+    </div>
+{% endif %}
+{% endblock %}

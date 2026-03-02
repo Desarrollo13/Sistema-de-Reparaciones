@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h4>🧾 Orden #{{ orden.id }}</h4>
+
+    <div class="card shadow p-3 mb-4">
+        <p><strong>Equipo:</strong> {{ orden.equipo }}</p>
+        <p><strong>Técnico:</strong> {{ orden.tecnico }}</p>
+        <p><strong>Estado:</strong> {{ orden.get_estado_display }}</p>
+        <p><strong>Fecha:</strong> {{ orden.creada_en }}</p>
+    </div>
+
+    <div class="card shadow p-3">
+        <h5>💰 Información de Pago</h5>
+
+        <p><strong>Costo Total:</strong> ${{ orden.costo_total }}</p>
+        <p><strong>Total Pagado:</strong> ${{ orden.total_pagado }}</p>
+        <p>
+            <strong>Saldo Pendiente:</strong>
+            <span class="{% if orden.saldo_pendiente > 0 %}text-danger{% else %}text-success{% endif %}">
+                ${{ orden.saldo_pendiente }}
+            </span>
+        </p>
+
+        <hr>
+
+        <h6>Pagos realizados</h6>
+
+        {% if orden.pagos.all %}
+            <ul>
+                {% for pago in orden.pagos.all %}
+                    <li>
+                        {{ pago.fecha_pago }} -
+                        ${{ pago.monto }} -
+                        {{ pago.get_metodo_display }}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No hay pagos registrados.</p>
+        {% endif %}
+
+        {% if orden.saldo_pendiente > 0 %}
+            <a href="{% url 'pagos:crear_pago' orden.id %}" class="btn btn-success btn-sm">
+                ➕ Registrar Pago
+            </a>
+        {% endif %}
+
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,130 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Sistema{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'bootstrap/css/bootstrap.min.css' %}">
+
+    <style>
+        body {
+            background-color: #f4f6f9;
+            overflow-x: hidden;
+        }
+
+        .sidebar {
+            height: 100vh;
+            width: 240px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background-color: #1f2d3d;
+            padding-top: 20px;
+        }
+
+        .sidebar a {
+            color: #c2c7d0;
+            display: block;
+            padding: 12px 20px;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .sidebar a:hover {
+            background-color: #2c3e50;
+            color: #ffffff;
+        }
+
+        .sidebar-title {
+            color: white;
+            font-weight: bold;
+            padding: 0 20px 15px 20px;
+        }
+
+        .content {
+            margin-left: 240px;
+            padding: 20px;
+        }
+
+        .topbar {
+            background: white;
+            padding: 10px 20px;
+            border-bottom: 1px solid #dee2e6;
+            margin-left: 240px;
+        }
+
+        .card-erp {
+            border: none;
+            border-radius: 12px;
+        }
+
+        .metric-title {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        .metric-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <div class="sidebar-title">
+        🔧 ERP Reparaciones
+    </div>
+
+    <a href="{% url 'dashboard' %}">📊 Dashboard</a>
+
+    {% if request.user.groups.first.name == "Recepcion" %}
+        <a href="{% url 'cliente:crear_cliente' %}">👤 Clientes</a>
+        <a href="{% url 'equipos:lista_equipos' %}" class="nav-link">🖥 Equipos</a>
+        <a href="{% url 'ordenes:crear_orden' %}">📝 Nueva Orden</a>
+    {% endif %}
+
+    <!-- {% if request.user.groups.all.0.name == "Tecnicos" %}
+    <a href="{% url 'ordenes:mis_ordenes' %}">Mis Órdenes</a>
+    {% else %}
+    <a href="{% url 'ordenes:lista_ordenes' %}" class="nav-link text-white">📋 Órdenes</a>
+    {% endif %} -->
+    {% if es_tecnico %}
+    <a href="{% url 'ordenes:mis_ordenes' %}">Mis Órdenes</a>
+    {% endif %}
+    
+    {% if es_recepcion %}
+    <a href="{% url 'ordenes:lista_ordenes' %}">📋 Órdenes</a>
+    {% endif %}
+
+    {% if request.user.is_superuser %}
+        <a href="{% url 'admin:index' %}">⚙ Panel Admin</a>
+    {% endif %}
+</div>
+
+<!-- Topbar -->
+<div class="topbar d-flex justify-content-between align-items-center">
+    <div>
+        <strong>Bienvenido, {{ request.user.username }}</strong>
+    </div>
+
+    <div>
+        <form method="post" action="{% url 'logout' %}" class="d-inline">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline-secondary btn-sm">
+                Cerrar sesión
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Content -->
+<div class="content">
+    {% block content %}{% endblock %}
+</div>
+
+<script src="{% static 'bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>

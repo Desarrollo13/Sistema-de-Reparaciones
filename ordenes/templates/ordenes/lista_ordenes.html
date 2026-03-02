@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card shadow p-4">
+    <h4 class="mb-4">📋 Órdenes</h4>
+
+    <table class="table table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>Cliente</th>
+                <th>Equipo</th>
+                <th>Técnico</th>
+                <th>Estado</th>
+                <th>Costo</th>
+                <th>Saldo</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for orden in ordenes %}
+            <tr>
+                <td>{{ orden.id }}</td>
+                <td>{{ orden.equipo.cliente }}</td>
+                <td>{{ orden.equipo }}</td>
+                <td>
+                    {% if orden.tecnico %}
+                        {{ orden.tecnico.username }}
+                    {% else %}
+                        Sin asignar
+                    {% endif %}
+                </td>
+                <td>{{ orden.get_estado_display }}</td>
+                <td>${{ orden.costo_total }}</td>
+                <td>${{ orden.saldo_pendiente }}</td>
+                <td>
+                    <a href="{% url 'ordenes:detalle_orden' orden.id %}" 
+                       class="btn btn-sm btn-primary">
+                        Ver
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="8">No hay órdenes registradas</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
